@@ -5,6 +5,7 @@ import { Search, Bell, Settings, LogOut, Menu } from 'lucide-vue-next'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
 import { clearTokens } from '@/lib/auth-token'
+import { logOut } from '@/lib/api/auth'
 
 defineEmits<{ sidebarToggle: [] }>()
 
@@ -14,6 +15,7 @@ const showUserMenu = ref(false)
 
 function handleLogout() {
   clearTokens()
+  logOut()
   showUserMenu.value = false
   router.push('/login')
 }
@@ -32,19 +34,7 @@ function handleLogout() {
       </button>
 
       <RouterLink to="/" class="flex items-center gap-2 font-bold text-lg shrink-0">
-        <svg class="w-6 h-6" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="headerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color: #001f3f; stop-opacity: 1" />
-              <stop offset="100%" style="stop-color: #003d5c; stop-opacity: 1" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M 100 20 C 140 60 160 110 160 150 C 160 190 130 220 100 220 C 70 220 40 190 40 150 C 40 110 60 60 100 20 Z"
-            fill="url(#headerLogoGrad)"
-          />
-          <text x="100" y="85" font-size="50" font-weight="bold" fill="#FF9500" text-anchor="middle" font-family="Arial">$</text>
-        </svg>
+        <img class="w-6 h-6" src="/logo2.png" alt="">
         <span class="hidden sm:inline text-sidebar-foreground">{{ t('common.brand') }}</span>
       </RouterLink>
 
