@@ -26,10 +26,18 @@ async function handleSubmit() {
   loading.value = true
   try {
     if (isBackendApiConfigured()) {
-      await loginWithPassword({ email: formData.value.email.trim(), password: formData.value.password })
-    } else {
-      await new Promise((r) => setTimeout(r, 1000))
+    const result = await loginWithPassword({ 
+      email: formData.value.email.trim(), 
+      password: formData.value.password 
+    }) as any
+
+    if (result && result.isSuccess === false) {
+      submitError.value = result.message || t('login.apiError')
+      return 
     }
+  } else {
+    await new Promise((r) => setTimeout(r, 1000))
+  }
     router.push('/dashboard')
   } catch (err) {
     if (err instanceof ApiError) {
@@ -45,19 +53,11 @@ async function handleSubmit() {
 
 <template>
   <div class="w-full max-w-md">
-    <Card class="border-border shadow-lg bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800">
-      <CardHeader class="space-y-2 text-center bg-gradient-to-r from-[#004b96] to-[#003d5c] text-white rounded-t-lg">
+    <Card class="border-border shadow-lg bg-gradient-to-br from-blue-50 to-indigo-50        dark:from-slate-900 dark:to-slate-800">
+      <CardHeader class="space-y-2 text-center p-6 bg-gradient-to-r from-[#004b96] to-  [#003d5c] text-white rounded-t-lg px-6 py-4">
         <div class="flex justify-center mb-4">
-          <svg class="w-12 h-12" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="loginLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 1" />
-                <stop offset="100%" style="stop-color: #e0e7ff; stop-opacity: 1" />
-              </linearGradient>
-            </defs>
-            <path d="M 100 20 C 140 60 160 110 160 150 C 160 190 130 220 100 220 C 70 220 40 190 40 150 C 40 110 60 60 100 20 Z" fill="url(#loginLogoGrad)" />
-            <text x="100" y="85" font-size="50" font-weight="bold" fill="#FF9500" text-anchor="middle" font-family="Arial">$</text>
-          </svg>
+          <img src="/logo2.png" class="w-16 h-16" alt="">
+
         </div>
         <CardTitle class="text-2xl font-bold text-white">{{ t('common.brand') }}</CardTitle>
         <CardDescription class="text-blue-100">{{ t('login.subtitle') }}</CardDescription>

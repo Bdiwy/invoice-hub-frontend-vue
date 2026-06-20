@@ -1,5 +1,5 @@
 import { apiRequest } from '@/lib/api-client'
-import { setTokens } from '@/lib/auth-token'
+import { getAccessToken, setTokens } from '@/lib/auth-token'
 import { API_ROUTES } from '@/lib/api/routes'
 
 export type AuthResponse = {
@@ -16,9 +16,9 @@ export type LoginBody = {
 }
 
 export type RegisterBody = {
-  fullName: string
-  companyName: string
-  email: string
+  Username: string
+  PhoneNumber: string
+  Email: string
   password: string
 }
 
@@ -43,4 +43,10 @@ export async function registerAccount(body: RegisterBody): Promise<AuthResponse>
   })
   persistAuthResponse(data)
   return data
+}
+
+export async function logOut() {
+  await apiRequest<AuthResponse>(API_ROUTES.auth.logout, {
+    method: 'POST'
+  })
 }

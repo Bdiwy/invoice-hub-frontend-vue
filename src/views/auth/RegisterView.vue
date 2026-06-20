@@ -20,14 +20,14 @@ const showPassword = ref(false)
 const showConfirmPassword = ref(false)
 const loading = ref(false)
 const submitError = ref<string | null>(null)
-const formData = ref({ fullName: '', companyName: '', email: '', password: '', confirmPassword: '' })
+const formData = ref({ Username: '', PhoneNumber: '', Email: '', password: '', confirmPassword: '' })
 const errors = ref<Record<string, string>>({})
 
 function validateForm() {
   const next: Record<string, string> = {}
-  if (!formData.value.fullName.trim()) next.fullName = t('register.errName')
-  if (!formData.value.companyName.trim()) next.companyName = t('register.errCompany')
-  if (!formData.value.email.includes('@')) next.email = t('register.errEmail')
+  if (!formData.value.Username.trim()) next.Username = t('register.errName')
+  if (!formData.value.PhoneNumber.trim()) next.PhoneNumber = t('register.errCompany')
+  if (!formData.value.Email.includes('@')) next.Email = t('register.errEmail')
   if (formData.value.password.length < 8) next.password = t('register.errPass')
   if (formData.value.password !== formData.value.confirmPassword) next.confirmPassword = t('register.errMatch')
   errors.value = next
@@ -37,13 +37,15 @@ function validateForm() {
 async function handleSubmit() {
   if (!validateForm()) return
   submitError.value = null
+  errors.value = {} // تصفير الأخطاء المحلية قبل الإرسال
   loading.value = true
+  
   try {
     if (isBackendApiConfigured()) {
       await registerAccount({
-        fullName: formData.value.fullName.trim(),
-        companyName: formData.value.companyName.trim(),
-        email: formData.value.email.trim(),
+        Username: formData.value.Username.trim(),
+        PhoneNumber: formData.value.PhoneNumber.trim(),
+        Email: formData.value.Email.trim(),
         password: formData.value.password,
       })
     } else {
@@ -51,10 +53,61 @@ async function handleSubmit() {
     }
     router.push('/dashboard')
   } catch (err) {
-    submitError.value = err instanceof ApiError ? (err.status === 0 ? t('register.networkError') : err.message || t('register.apiError')) : t('register.networkError')
-  } finally {
-    loading.value = false
+  if (err instanceof ApiError) {
+    let backendErrors: any = null;
+
+    try {
+      // 1. لو الـ body مبعوث كنص String، هنعمله JSON.parse فوراً
+      if (typeof err.body === 'string') {
+        const parsedBody = JSON.parse(err.body);
+        backendErrors = parsedBody.errors || parsedBody.Errors;
+      } else if (err.body && typeof err.body === 'object') {
+        // 2. لو هو Object جاهز
+        const anyBody = err.body as any;
+        backendErrors = anyBody.errors || anyBody.Errors;
+      } else {
+        // 3. كحل احتياطي لو السيرفر رامي الخصائص على الكائن مباشرة
+        const anyErr = err as any;
+        backendErrors = anyErr.errors || anyErr.Errors;
+      }
+    } catch (e) {
+      console.error("Failed to parse error body", e);
+    }
+
+    // هنا نتحقق لو نجحنا في الوصول للـ backendErrors
+    if (err.status === 400 && backendErrors) {
+      const nextErrors: Record<string, string> = {}
+      
+      Object.keys(backendErrors).forEach((key) => {
+        if (backendErrors[key] && backendErrors[key].length > 0) {
+          const errorMessage = backendErrors[key][0]
+          const lowerKey = key.toLowerCase()
+          
+          if (lowerKey === 'username' || lowerKey === 'fullname') {
+            nextErrors['Username'] = errorMessage
+          } else if (lowerKey === 'phonenumber' || lowerKey === 'company' || lowerKey === 'companyname') {
+            nextErrors['PhoneNumber'] = errorMessage
+          } else if (lowerKey === 'email' || lowerKey === 'emailaddress') {
+            nextErrors['Email'] = errorMessage
+          } else if (lowerKey === 'password') {
+            nextErrors['password'] = errorMessage
+          } else {
+            nextErrors[key] = errorMessage
+          }
+        }
+      })
+      
+      // تحديث الـ reactive variable
+      errors.value = nextErrors
+    } else {
+      submitError.value = err.status === 0 ? t('register.networkError') : err.message || t('register.apiError')
+    }
+  } else {
+    submitError.value = t('register.networkError')
   }
+} finally {
+  loading.value = false
+}
 }
 </script>
 
@@ -70,18 +123,18 @@ async function handleSubmit() {
           <p v-if="submitError" class="text-sm text-destructive">{{ submitError }}</p>
           <div class="space-y-2">
             <label class="text-sm font-medium">{{ t('register.fullName') }}</label>
-            <Input v-model="formData.fullName" class="border-border bg-input" />
-            <p v-if="errors.fullName" class="text-xs text-destructive">{{ errors.fullName }}</p>
+            <Input v-model="formData.Username" class="border-border bg-input" />
+            <p v-if="errors.Username" class="text-xs text-destructive">{{ errors.Username }}</p>
           </div>
           <div class="space-y-2">
             <label class="text-sm font-medium">{{ t('register.company') }}</label>
-            <Input v-model="formData.companyName" class="border-border bg-input" />
-            <p v-if="errors.companyName" class="text-xs text-destructive">{{ errors.companyName }}</p>
+            <Input v-model="formData.PhoneNumber" class="border-border bg-input" />
+            <p v-if="errors.PhoneNumber" class="text-xs text-destructive">{{ errors.PhoneNumber }}</p>
           </div>
           <div class="space-y-2">
             <label class="text-sm font-medium">{{ t('register.email') }}</label>
-            <Input v-model="formData.email" type="email" class="border-border bg-input" />
-            <p v-if="errors.email" class="text-xs text-destructive">{{ errors.email }}</p>
+            <Input v-model="formData.Email" type="email" class="border-border bg-input" />
+            <p v-if="errors.Email" class="text-xs text-destructive">{{ errors.Email }}</p>
           </div>
           <div class="space-y-2">
             <label class="text-sm font-medium">{{ t('register.password') }}</label>

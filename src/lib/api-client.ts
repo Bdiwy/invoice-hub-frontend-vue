@@ -4,6 +4,7 @@ import { getPublicApiBaseUrl } from '@/lib/env'
 export class ApiError extends Error {
   status: number
   body?: unknown
+  errors?: unknown
 
   constructor(message: string, status: number, body?: unknown) {
     super(message)
