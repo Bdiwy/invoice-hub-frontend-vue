@@ -3,14 +3,15 @@ import { getPublicApiBaseUrl } from '@/lib/env'
 
 export class ApiError extends Error {
   status: number
-  body?: unknown
-  errors?: unknown
+  body?: any
+  errors?: any
 
-  constructor(message: string, status: number, body?: unknown) {
+  constructor(message: string, status: number, body?: any , errors?: any) {
     super(message)
     this.name = 'ApiError'
     this.status = status
     this.body = body
+    this.errors = errors
   }
 }
 

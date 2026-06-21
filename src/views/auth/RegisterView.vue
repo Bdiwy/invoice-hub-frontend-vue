@@ -39,7 +39,7 @@ async function handleSubmit() {
   submitError.value = null
   errors.value = {} // تصفير الأخطاء المحلية قبل الإرسال
   loading.value = true
-  
+
   try {
     if (isBackendApiConfigured()) {
       await registerAccount({
@@ -53,67 +53,47 @@ async function handleSubmit() {
     }
     router.push('/dashboard')
   } catch (err) {
-  if (err instanceof ApiError) {
-    let backendErrors: any = null;
+    if (err instanceof ApiError) {
+      let backendErrors: any = null;
+      backendErrors = JSON.parse(err.body).errors;
+      if (err.status === 400 && backendErrors) {
+        const nextErrors: Record<string, string> = {}
 
-    try {
-      // 1. لو الـ body مبعوث كنص String، هنعمله JSON.parse فوراً
-      if (typeof err.body === 'string') {
-        const parsedBody = JSON.parse(err.body);
-        backendErrors = parsedBody.errors || parsedBody.Errors;
-      } else if (err.body && typeof err.body === 'object') {
-        // 2. لو هو Object جاهز
-        const anyBody = err.body as any;
-        backendErrors = anyBody.errors || anyBody.Errors;
-      } else {
-        // 3. كحل احتياطي لو السيرفر رامي الخصائص على الكائن مباشرة
-        const anyErr = err as any;
-        backendErrors = anyErr.errors || anyErr.Errors;
-      }
-    } catch (e) {
-      console.error("Failed to parse error body", e);
-    }
+        Object.keys(backendErrors).forEach((key) => {
+          if (backendErrors[key] && backendErrors[key].length > 0) {
+            const errorMessage = backendErrors[key][0]
+            const lowerKey = key.toLowerCase()
 
-    // هنا نتحقق لو نجحنا في الوصول للـ backendErrors
-    if (err.status === 400 && backendErrors) {
-      const nextErrors: Record<string, string> = {}
-      
-      Object.keys(backendErrors).forEach((key) => {
-        if (backendErrors[key] && backendErrors[key].length > 0) {
-          const errorMessage = backendErrors[key][0]
-          const lowerKey = key.toLowerCase()
-          
-          if (lowerKey === 'username' || lowerKey === 'fullname') {
-            nextErrors['Username'] = errorMessage
-          } else if (lowerKey === 'phonenumber' || lowerKey === 'company' || lowerKey === 'companyname') {
-            nextErrors['PhoneNumber'] = errorMessage
-          } else if (lowerKey === 'email' || lowerKey === 'emailaddress') {
-            nextErrors['Email'] = errorMessage
-          } else if (lowerKey === 'password') {
-            nextErrors['password'] = errorMessage
-          } else {
-            nextErrors[key] = errorMessage
+            if (lowerKey === 'username' || lowerKey === 'fullname') {
+              nextErrors['Username'] = errorMessage
+            } else if (lowerKey === 'phonenumber' || lowerKey === 'company' || lowerKey === 'companyname') {
+              nextErrors['PhoneNumber'] = errorMessage
+            } else if (lowerKey === 'email' || lowerKey === 'emailaddress') {
+              nextErrors['Email'] = errorMessage
+            } else if (lowerKey === 'password') {
+              nextErrors['password'] = errorMessage
+            } else {
+              nextErrors[key] = errorMessage
+            }
           }
-        }
-      })
-      
-      // تحديث الـ reactive variable
-      errors.value = nextErrors
+        })
+
+        errors.value = nextErrors
+      } else {
+        submitError.value = err.status === 0 ? t('register.networkError') : err.message || t('register.apiError')
+      }
     } else {
-      submitError.value = err.status === 0 ? t('register.networkError') : err.message || t('register.apiError')
+      submitError.value = t('register.networkError')
     }
-  } else {
-    submitError.value = t('register.networkError')
+  } finally {
+    loading.value = false
   }
-} finally {
-  loading.value = false
-}
 }
 </script>
 
 <template>
   <div class="w-full max-w-md">
-    <Card class="border-border shadow-lg">
+    <Card :class="'border-border shadow-lg py-6'">
       <CardHeader class="space-y-2 text-center">
         <CardTitle class="text-2xl font-bold">{{ t('register.joinTitle') }}</CardTitle>
         <CardDescription>{{ t('register.joinDesc') }}</CardDescription>
@@ -127,7 +107,7 @@ async function handleSubmit() {
             <p v-if="errors.Username" class="text-xs text-destructive">{{ errors.Username }}</p>
           </div>
           <div class="space-y-2">
-            <label class="text-sm font-medium">{{ t('register.company') }}</label>
+            <label class="text-sm font-medium">{{ t('register.phoneNumber') }}</label>
             <Input v-model="formData.PhoneNumber" class="border-border bg-input" />
             <p v-if="errors.PhoneNumber" class="text-xs text-destructive">{{ errors.PhoneNumber }}</p>
           </div>
@@ -138,18 +118,22 @@ async function handleSubmit() {
           </div>
           <div class="space-y-2">
             <label class="text-sm font-medium">{{ t('register.password') }}</label>
-            <Input v-model="formData.password" :type="showPassword ? 'text' : 'password'" class="border-border bg-input" />
+            <Input v-model="formData.password" :type="showPassword ? 'text' : 'password'"
+              class="border-border bg-input" />
             <p v-if="errors.password" class="text-xs text-destructive">{{ errors.password }}</p>
           </div>
           <div class="space-y-2">
             <label class="text-sm font-medium">{{ t('register.confirmPassword') }}</label>
-            <Input v-model="formData.confirmPassword" :type="showConfirmPassword ? 'text' : 'password'" class="border-border bg-input" />
+            <Input v-model="formData.confirmPassword" :type="showConfirmPassword ? 'text' : 'password'"
+              class="border-border bg-input" />
             <p v-if="errors.confirmPassword" class="text-xs text-destructive">{{ errors.confirmPassword }}</p>
           </div>
-          <Button type="submit" :disabled="loading" class="w-full bg-primary">{{ loading ? t('register.creating') : t('register.create') }}</Button>
+          <Button type="submit" :disabled="loading" class="w-full bg-primary">{{ loading ? t('register.creating') :
+            t('register.create') }}</Button>
         </form>
         <p class="mt-6 text-center text-sm">
-          {{ t('register.hasAccount') }} <RouterLink to="/login" class="font-semibold text-secondary">{{ t('register.signIn') }}</RouterLink>
+          {{ t('register.hasAccount') }} <RouterLink to="/login" class="font-semibold text-secondary">{{
+            t('register.signIn') }}</RouterLink>
         </p>
       </CardContent>
     </Card>

@@ -136,7 +136,8 @@
     "errPass": "Password must be at least 8 characters",
     "errMatch": "Passwords do not match",
     "apiError": "Could not create your account. Try again or contact support.",
-    "networkError": "Network error. Check your connection and API URL."
+    "networkError": "Network error. Check your connection and API URL.",
+    "phoneNumber": "Phone Number"
   },
   "forgot": {
     "title": "Reset Password",
