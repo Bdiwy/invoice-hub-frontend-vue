@@ -4,7 +4,6 @@ import { RouterLink, useRouter } from 'vue-router'
 import { Search, Bell, Settings, LogOut, Menu } from 'lucide-vue-next'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
-import { clearTokens } from '@/lib/auth-token'
 import { logOut } from '@/lib/api/auth'
 
 defineEmits<{ sidebarToggle: [] }>()
@@ -14,7 +13,6 @@ const router = useRouter()
 const showUserMenu = ref(false)
 
 function handleLogout() {
-  clearTokens()
   logOut()
   showUserMenu.value = false
   router.push('/login')
