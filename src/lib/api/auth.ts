@@ -1,5 +1,5 @@
 import { apiRequest } from '@/lib/api-client'
-import { getAccessToken, setTokens } from '@/lib/auth-token'
+import { clearTokens, setTokens } from '@/lib/auth-token'
 import { API_ROUTES } from '@/lib/api/routes'
 
 export type AuthResponse = {
@@ -49,4 +49,5 @@ export async function logOut() {
   await apiRequest<AuthResponse>(API_ROUTES.auth.logout, {
     method: 'POST'
   })
+  clearTokens();
 }
