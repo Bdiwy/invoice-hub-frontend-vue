@@ -3,6 +3,13 @@ import { computed } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import AuthenticatedLayout from '@/layouts/AuthenticatedLayout.vue'
+import FlashMessage from '@/components/FlashMessage.vue'
+import {useFlashState,hideFlash} from '@/services/flashMessagesService'
+import LoadingSpinner from '@/components/LoadingSpinner.vue'
+import {useSpinner} from '@/services/LoadingSpinneService'
+
+const flash = useFlashState()
+const spinner = useSpinner()
 
 const route = useRoute()
 
@@ -14,6 +21,19 @@ const layout = computed(() => {
 </script>
 
 <template>
+<div
+    class="fixed top-5 right-5 z-50 w-96 max-w-[calc(100vw-2rem)]"
+>
+    <FlashMessage
+        v-if="flash"
+        :message="flash.message"
+        :type="flash.type"
+        :duration="flash.duration"
+        @close="hideFlash"
+    />
+    <LoadingSpinner  v-show="spinner"/>
+</div>
+
   <component :is="layout" v-if="layout">
     <RouterView />
   </component>
