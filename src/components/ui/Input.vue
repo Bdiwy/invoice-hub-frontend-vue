@@ -2,7 +2,7 @@
 import { cn } from '@/lib/utils'
 
 const props = defineProps<{
-  modelValue?: string | number
+  modelValue?: string | number | boolean | null
   type?: string
   class?: string
   placeholder?: string
@@ -12,9 +12,30 @@ const props = defineProps<{
   min?: string | number
   step?: string | number
   defaultValue?: string | number
+  error?: string
 }>()
+type ModelValue = string | number | boolean | null
+const emit = defineEmits<{
+  'update:modelValue': [value: ModelValue]
+}>()
+function onInput(event: Event) {
+  const target = event.target as HTMLInputElement
+  const type = props.type ?? 'text'
 
-const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
+  switch (type) {
+    case 'number':
+      emit('update:modelValue', Number(target.value))
+      break
+
+    case 'checkbox':
+      emit('update:modelValue', target.checked)
+      break
+
+    default:
+      emit('update:modelValue', target.value)
+      break
+  }
+}
 </script>
 
 <template>
@@ -36,6 +57,12 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
         props.class,
       )
     "
-    @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+    @input="onInput"
   />
+   <p
+    v-if="error"
+    class="text-sm text-red-500"
+  >
+    {{ error }}
+  </p>
 </template>
