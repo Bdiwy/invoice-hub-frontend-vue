@@ -1,5 +1,8 @@
+import { logOut, tryRefreshToken } from '@/lib/api/auth'
+import { clearTokens, getAccessToken } from '@/lib/auth-token'
+import { showFlash } from '@/services/flashMessagesService'
 import { createRouter, createWebHistory } from 'vue-router'
-
+let lastVisited: string | null = null
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -17,10 +20,38 @@ const router = createRouter({
       meta: { layout: 'auth' },
     },
     {
+      path: '/logout',
+      name: 'logout',
+      component: () => import('@/views/HomeView.vue'),
+      meta: { layout: 'auth' },
+      async beforeEnter(to , from , next)
+      {
+        try {
+          await logOut()
+          next({name:"login"})
+        } catch (error) {
+          showFlash("logout failed", "danger")
+          console.error("Logout failed", error)
+          next(from.fullPath)
+        }
+      }
+    },
+    {
       path: '/forgot-password',
       name: 'forgot-password',
       component: () => import('@/views/auth/ForgotPasswordView.vue'),
       meta: { layout: 'auth' },
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('@/views/errors/NotFoundView.vue'),
+    },
+    {
+      path: '/403',
+      name: 'forbidden',
+      component: () => import('@/views/errors/ForbiddenView.vue'),
+      meta: { layout: 'authenticated' },
     },
     {
       path: '/dashboard',
@@ -85,4 +116,32 @@ const router = createRouter({
   ],
 })
 
+router.beforeEach(async (to, from, next) =>  {
+  const isAuthenticated = getAccessToken()
+
+  if (to.meta.layout === 'authenticated' && !isAuthenticated) {
+    if(await tryRefreshToken() != null)
+    {
+      return next(from.fullPath)
+    }
+
+    clearTokens()
+    showFlash("unauthenticated", "danger")
+    return next({ name: 'login' })
+  }
+
+  if (to.meta.layout === 'auth' && isAuthenticated && to.name !== 'logout') 
+      return next({ name: 'dashboard' }) 
+  
+
+  if (to.name !== 'login' && to.name !== 'logout')
+      lastVisited = from.fullPath
+  
+
+  next()
+})
+
+export function getLastVisited() {
+  return lastVisited
+}
 export default router

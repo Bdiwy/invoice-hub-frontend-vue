@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref , onMounted } from 'vue'
 import { Search, Plus, MessageSquare, Edit, Trash2 } from 'lucide-vue-next'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import Button from '@/components/ui/Button.vue'
@@ -10,6 +10,7 @@ import CardTitle from '@/components/ui/CardTitle.vue'
 import CardDescription from '@/components/ui/CardDescription.vue'
 import CardContent from '@/components/ui/CardContent.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
+import { fetchClients } from '../lib/api/auth'
 
 const { t } = useAppI18n()
 const searchTerm = ref('')
@@ -21,6 +22,11 @@ const clients = [
 ]
 const filtered = () => clients.filter((c) => c.name.toLowerCase().includes(searchTerm.value.toLowerCase()) || c.email.toLowerCase().includes(searchTerm.value.toLowerCase()))
 function statusLabel(s: 'Active' | 'Inactive') { return s === 'Active' ? t('invoiceStatus.active') : t('invoiceStatus.inactive') }
+
+onMounted(() => {
+  fetchClients()
+})
+
 </script>
 
 <template>

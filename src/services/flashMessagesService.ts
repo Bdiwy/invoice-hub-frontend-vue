@@ -36,7 +36,6 @@ export function useFlashState() {
 
 export function typeFromStatus(status: number): FlashMessageType {
   if (status >= 500) return 'danger'
-  if (status === 401) return 'warning'
   if (status === 403) return 'warning'
   if (status === 404) return 'warning'
   if (status === 422) return 'warning'
