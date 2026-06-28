@@ -1,10 +1,13 @@
-import { getAccessToken } from '@/lib/auth-token'
+import { clearTokens, getAccessToken } from '@/lib/auth-token'
 import { getPublicApiBaseUrl } from '@/lib/env'
 import { hideSpinner, showSpinner } from '@/services/LoadingSpinneService'
 import {
   showFlash,
   typeFromStatus,
 } from '@/services/flashMessagesService'
+import { tryRefreshToken } from './api/auth'
+import { API_ROUTES } from './api/routes'
+import router, { getLastVisited } from '@/router'
 
 export type ValidationErrors = Record<string, string[]>
 
@@ -34,11 +37,11 @@ function joinBase(path: string): string {
   return `${base}${p}`
 }
 
-function messageFromBody(data: unknown, fallback: string): string {
+function messageFromBody(data: unknown): string {
   if (data && typeof data === 'object') {
     const o = data as Record<string, unknown>
     const m = o.message ?? o.title ?? o.error
-    if (typeof m === 'string' && m.trim()) return m
+    if (typeof m === 'string' && m.trim() && m.toLowerCase() !='ok') return m
     const errs = o.errors
     if (errs && typeof errs === 'object') {
       const first = Object.values(errs)[0]
@@ -48,8 +51,9 @@ function messageFromBody(data: unknown, fallback: string): string {
       }
     }
   }
+
   if (typeof data === 'string' && data.trim()) return data
-  return fallback
+  return ""
 }
 
 async function parseBody(res: Response): Promise<unknown> {
@@ -109,12 +113,13 @@ function handleResponse(
   response: Response,
   body: unknown,
 ): void {
-  const message = messageFromBody(body, response.statusText)
+  let message = messageFromBody(body)
  
   hideSpinner()
- 
-  if (!message) return
+  if (response.status == 403) 
+        message= "statusCode.unauthorized"
 
+  if (!message || message == null ) return
   showFlash(
     message,
     typeFromStatus(response.status),
@@ -134,7 +139,7 @@ const validationErrors =
     : undefined
 
 throw new ApiError(
-  messageFromBody(body, response.statusText),
+  messageFromBody(body),
   response.status,
   body,
   validationErrors,
@@ -183,11 +188,34 @@ export async function apiRequest<T>(
     headers,
   )
 
+  if (response.status === 401 && path !== API_ROUTES.auth.refreshToken) {
+    const refreshResult = await tryRefreshToken()
+    if (refreshResult?.isSuccess) 
+        return await apiRequest<T>(path, init)
+    
+    clearTokens()
+    router.push({ name: 'login' })
+    hideSpinner()
+    showFlash("Your session has expired. Please login again.", "danger")
+    throw new ApiError('Session expired', 401)
+  }
+
   const body = await parseBody(response)
 
-  handleResponse(response, body)
+  if (response.status !== 401) {
+    handleResponse(response, body)
+  }
+  
+  if (response.status == 403) {
+    const last = getLastVisited()
+    if (last) 
+      router.push(last)
+    else 
+      router.push({ name: 'forbidden' })
+  
+  }
 
   throwIfError(response, body)
-
+  
   return body as T
 }
