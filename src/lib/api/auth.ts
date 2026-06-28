@@ -1,8 +1,9 @@
 import { apiRequest } from '@/lib/api-client'
-import { clearTokens, setTokens } from '@/lib/auth-token'
+import { clearTokens, getRefreshToken, setTokens } from '@/lib/auth-token'
 import { API_ROUTES } from '@/lib/api/routes'
 
 export type AuthResponse = {
+  isSuccess: true
   accessToken?: string
   token?: string
   refreshToken?: string
@@ -50,4 +51,32 @@ export async function logOut() {
     method: 'POST'
   })
   clearTokens();
+}
+
+
+export async function tryRefreshToken(): Promise<AuthResponse | null> {
+  const currentRefreshToken = getRefreshToken()
+  if (currentRefreshToken == null) {
+    return null 
+  }
+
+  try {
+    const data = await apiRequest<AuthResponse>(API_ROUTES.auth.refreshToken, {
+      method: 'POST',
+      body: JSON.stringify({ refreshToken: currentRefreshToken }) 
+    })
+    
+    persistAuthResponse(data)
+    return data
+  } catch (error) {
+    console.error("Token refresh operation failed:", error)
+    return null
+  }
+}
+
+
+export  async function fetchClients() {
+  await apiRequest<AuthResponse>("/api/clients", {
+    method: 'GET'
+  })
 }

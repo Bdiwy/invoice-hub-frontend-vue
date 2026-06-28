@@ -15,3 +15,7 @@ export function clearTokens(): void {
   window.localStorage.removeItem(ACCESS_KEY)
   window.localStorage.removeItem(REFRESH_KEY)
 }
+export function getRefreshToken():string | null{
+  if (typeof window === 'undefined') return null
+  return window.localStorage.getItem(REFRESH_KEY) 
+}
