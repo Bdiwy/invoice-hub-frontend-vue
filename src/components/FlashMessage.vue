@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { useAppI18n } from '@/composables/useAppI18n'
 import { computed, onMounted, ref } from 'vue'
+const { t } = useAppI18n()
 
 type FlashMessageType = 'success' | 'danger' | 'warning' | 'info'
 
@@ -74,7 +76,7 @@ const classes = computed(() => {
   >
     <div v-if="visible" :class="classes">
       <span class="flex-1">
-        {{ props.message }}
+        {{ t(props.message) }}
       </span>
 
       <button
