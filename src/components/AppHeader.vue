@@ -1,22 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { RouterLink } from 'vue-router'
 import { Search, Bell, Settings, LogOut, Menu } from 'lucide-vue-next'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
-import { logOut } from '@/lib/api/auth'
 
 defineEmits<{ sidebarToggle: [] }>()
 
 const { t } = useAppI18n()
-const router = useRouter()
 const showUserMenu = ref(false)
-
-function handleLogout() {
-  logOut()
-  showUserMenu.value = false
-  router.push('/login')
-}
 </script>
 
 <template>
@@ -79,14 +71,15 @@ function handleLogout() {
               <Settings class="w-4 h-4" />
               {{ t('header.settings') }}
             </RouterLink>
-            <button
-              type="button"
-              class="w-full flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted border-t border-border"
-              @click="handleLogout"
+            
+            <RouterLink
+              to="/logout"
+              class="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted"
+              @click="showUserMenu = false"
             >
               <LogOut class="w-4 h-4" />
               {{ t('header.logout') }}
-            </button>
+            </RouterLink>
           </div>
         </div>
       </div>

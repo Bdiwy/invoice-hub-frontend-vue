@@ -6,6 +6,7 @@ import ThemeToggle from '@/components/ThemeToggle.vue'
 import Button from '@/components/ui/Button.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
 import { cn } from '@/lib/utils'
+import { getAccessToken } from '@/lib/auth-token'
 
 const { t } = useAppI18n()
 
@@ -40,12 +41,17 @@ const features = [
             </span>
             <span class="text-sidebar-foreground">{{ t('common.brand') }}</span>
           </RouterLink>
-          <div class="flex items-center gap-2 sm:gap-4">
+          <div  v-if="!getAccessToken()" class="flex items-center gap-2 sm:gap-4">
             <ThemeToggle trigger-class-name="text-sidebar-foreground hover:bg-white/10" />
             <RouterLink to="/login" class="rounded-lg px-3 py-2 text-sm text-sidebar-foreground/90 transition-colors hover:bg-white/10 hover:text-white">{{ t('home.signIn') }}</RouterLink>
             <RouterLink to="/register">
               <Button class="rounded-xl bg-gradient-to-r from-[#0b6bcb] to-[#004b96] px-5 shadow-lg shadow-blue-900/25">{{ t('home.getStarted') }}</Button>
             </RouterLink>
+          </div>
+          <div  v-else class="flex items-center gap-2 sm:gap-4">
+            <ThemeToggle trigger-class-name="text-sidebar-foreground hover:bg-white/10" />
+            <RouterLink to="/dashboard" class="rounded-lg px-3 py-2 text-sm text-sidebar-foreground/90 transition-colors hover:bg-white/10 hover:text-white">{{ t('home.backToDashboard') }}</RouterLink>
+            <RouterLink to="/logout" class="rounded-lg px-3 py-2 text-sm text-sidebar-foreground/90 transition-colors hover:bg-white/10 hover:text-white">{{ t('header.logout') }}</RouterLink>
           </div>
         </nav>
       </header>
