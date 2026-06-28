@@ -48,7 +48,8 @@
     "account": "Account",
     "settings": "Settings",
     "logout": "Logout",
-    "toggleSidebar": "Toggle sidebar"
+    "toggleSidebar": "Toggle sidebar",
+    "backToDashboard":"Back to dashboard"
   },
   "sidebar": {
     "quickAccess": "Quick Access",

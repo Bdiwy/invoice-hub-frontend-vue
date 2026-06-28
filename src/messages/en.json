@@ -97,7 +97,8 @@
     "f6Desc": "Accept payments via card, bank transfer, and more.",
     "ctaTitle": "Ready to Streamline Your Invoicing?",
     "ctaSub": "Join thousands of businesses already using InvoiceHub",
-    "ctaButton": "Get Started Free"
+    "ctaButton": "Get Started Free",
+    "backToDashboard":"Back to dashboard"
   },
   "login": {
     "subtitle": "Sign in to your account",
@@ -543,5 +544,11 @@
   "themeToggle": {
     "aria": "Choose color theme",
     "loading": "Theme"
-  }
+  },
+  "statusCode":{
+    "unauthorized": "Your are not authorized for this part of this system, Pleas contect with your supervisor"
+  },
+  "page_not_found":"Sorry, the page you’re looking for doesn’t exist.",
+  "forbid_page_mesage":"Oops! You don’t have permission to access this page.",
+  "return_home":"Return home"
 }
