@@ -63,7 +63,7 @@ function isActive(href: string) {
         :class="
           cn(
             'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
-            isActive(item.href) ? 'bg-secondary text-sidebar-accent' : 'text-primary-foreground hover:bg-secondary/10',
+            isActive(item.href) ? 'bg-secondary text-secondary-foreground' : 'text-primary-foreground hover:bg-secondary/10',
           )
         "
       >

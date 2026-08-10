@@ -12,11 +12,11 @@ const showUserMenu = ref(false)
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-sidebar dark:bg-slate-900 border-b border-sidebar-border/30">
+  <header class="sticky top-0 z-40 bg-sidebar border-b border-sidebar-border">
     <div class="flex h-16 items-center gap-4 px-4 sm:px-6">
       <button
         type="button"
-        class="flex md:hidden items-center justify-center w-10 h-10 rounded hover:bg-sidebar-primary/20 text-sidebar-foreground"
+        class="flex md:hidden items-center justify-center w-10 h-10 rounded hover:bg-sidebar-accent text-sidebar-foreground"
         :aria-label="t('header.toggleSidebar')"
         @click="$emit('sidebarToggle')"
       >
@@ -29,7 +29,7 @@ const showUserMenu = ref(false)
       </RouterLink>
 
       <div
-        class="flex-1 max-w-md hidden sm:flex items-center gap-2 rounded-full border border-sidebar-border bg-sidebar-primary/10 px-4 py-2 shadow-soft hover:shadow-md transition-shadow"
+        class="flex-1 max-w-md hidden sm:flex items-center gap-2 rounded-full border border-sidebar-border bg-muted px-4 py-2 shadow-soft hover:shadow-md transition-shadow"
       >
         <Search class="w-4 h-4 text-sidebar-foreground/70 shrink-0" />
         <input
@@ -40,28 +40,28 @@ const showUserMenu = ref(false)
       </div>
 
       <div class="flex items-center gap-3 ml-auto">
-        <ThemeToggle trigger-class-name="text-sidebar-foreground hover:bg-sidebar-primary/20" />
-        <button type="button" class="relative p-2 hover:bg-muted rounded-md transition-colors">
-          <Bell class="w-5 h-5 text-foreground" />
+        <ThemeToggle trigger-class-name="text-sidebar-foreground hover:bg-sidebar-accent" />
+        <button type="button" class="relative p-2 hover:bg-sidebar-accent rounded-md transition-colors text-sidebar-foreground">
+          <Bell class="w-5 h-5" />
           <span class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full" />
         </button>
 
         <div class="relative">
           <button
             type="button"
-            class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-muted transition-colors"
+            class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-sidebar-accent transition-colors"
             @click="showUserMenu = !showUserMenu"
           >
             <div
-              class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white text-sm font-bold"
+              class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-primary-foreground text-sm font-bold"
             >
               AB
             </div>
-            <span class="hidden sm:inline text-sm text-foreground">{{ t('header.account') }}</span>
+            <span class="hidden sm:inline text-sm text-sidebar-foreground">{{ t('header.account') }}</span>
           </button>
           <div
             v-if="showUserMenu"
-            class="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 border border-border rounded-md shadow-lg"
+            class="absolute right-0 mt-2 w-48 bg-popover text-popover-foreground border border-border rounded-md shadow-lg"
           >
             <RouterLink
               to="/settings"

@@ -52,7 +52,7 @@ const actions = [
           </div>
           <div>
             <p class="text-xs text-sidebar-foreground/70">{{ t('footerBar.status') }}</p>
-            <p class="text-sm font-medium text-green-400">{{ t('footerBar.online') }}</p>
+            <p class="text-sm font-medium text-emerald-600 dark:text-green-400">{{ t('footerBar.online') }}</p>
           </div>
           <div>
             <p class="text-xs text-sidebar-foreground/70">{{ t('footerBar.storageUsed') }}</p>
@@ -72,7 +72,7 @@ const actions = [
         <div class="flex items-center gap-3 flex-1 min-w-0">
           <span class="text-xs text-sidebar-foreground/70 truncate">
             {{ t('footerBar.footerStatusLine') }}
-            <span class="text-green-400 font-medium">{{ t('footerBar.online') }}</span>
+            <span class="text-emerald-600 dark:text-green-400 font-medium">{{ t('footerBar.online') }}</span>
           </span>
         </div>
         <div class="flex items-center gap-2 shrink-0">

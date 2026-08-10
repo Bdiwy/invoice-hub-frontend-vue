@@ -48,10 +48,10 @@ async function handleSubmit() {
 
 <template>
   <div class="w-full max-w-md">
-    <Card
-      class="border-border shadow-lg bg-gradient-to-br from-blue-50 to-indigo-50        dark:from-slate-900 dark:to-slate-800">
+    <div
+      class="border-border rounded-t-lg shadow-lg pb-5 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800">
       <CardHeader
-        class="space-y-2 text-center p-6 bg-gradient-to-r from-[#004b96] to-  [#003d5c] text-white rounded-t-lg px-6 py-4">
+        class="space-y-2 text-center p-6 bg-gradient-to-r from-[#004b96] to-  [#003d5c] text-white rounded-t-lg px-6 py-6">
         <div class="flex justify-center mb-4">
           <img src="/logo2.png" class="w-16 h-16" alt="">
 
@@ -59,8 +59,8 @@ async function handleSubmit() {
         <CardTitle class="text-2xl font-bold text-white">{{ t('common.brand') }}</CardTitle>
         <CardDescription class="text-blue-100">{{ t('login.subtitle') }}</CardDescription>
       </CardHeader>
-      <CardContent>
-        <form class="space-y-4" @submit.prevent="handleSubmit">
+      <CardContent class="pt-4">
+        <form class="space-y-6" @submit.prevent="handleSubmit">
           <p v-if="formErrors.hasHeaderMessage.value"
             class="rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive">{{
               formErrors.summary }}</p>
@@ -105,6 +105,6 @@ async function handleSubmit() {
           </RouterLink>
         </p>
       </CardContent>
-    </Card>
+    </div>
   </div>
 </template>

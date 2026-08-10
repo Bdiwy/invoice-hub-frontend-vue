@@ -39,19 +39,19 @@ const features = [
                 <text x="100" y="85" font-size="50" font-weight="bold" fill="#FF9500" text-anchor="middle">$</text>
               </svg>
             </span>
-            <span class="text-sidebar-foreground">{{ t('common.brand') }}</span>
+            <span class="text-white">{{ t('common.brand') }}</span>
           </RouterLink>
           <div  v-if="!getAccessToken()" class="flex items-center gap-2 sm:gap-4">
-            <ThemeToggle trigger-class-name="text-sidebar-foreground hover:bg-white/10" />
-            <RouterLink to="/login" class="rounded-lg px-3 py-2 text-sm text-sidebar-foreground/90 transition-colors hover:bg-white/10 hover:text-white">{{ t('home.signIn') }}</RouterLink>
+            <ThemeToggle trigger-class-name="text-white hover:bg-white/10" />
+            <RouterLink to="/login" class="rounded-lg px-3 py-2 text-sm text-white/90 transition-colors hover:bg-white/10 hover:text-white">{{ t('home.signIn') }}</RouterLink>
             <RouterLink to="/register">
               <Button class="rounded-xl bg-gradient-to-r from-[#0b6bcb] to-[#004b96] px-5 shadow-lg shadow-blue-900/25">{{ t('home.getStarted') }}</Button>
             </RouterLink>
           </div>
           <div  v-else class="flex items-center gap-2 sm:gap-4">
-            <ThemeToggle trigger-class-name="text-sidebar-foreground hover:bg-white/10" />
-            <RouterLink to="/dashboard" class="rounded-lg px-3 py-2 text-sm text-sidebar-foreground/90 transition-colors hover:bg-white/10 hover:text-white">{{ t('home.backToDashboard') }}</RouterLink>
-            <RouterLink to="/logout" class="rounded-lg px-3 py-2 text-sm text-sidebar-foreground/90 transition-colors hover:bg-white/10 hover:text-white">{{ t('header.logout') }}</RouterLink>
+            <ThemeToggle trigger-class-name="text-white hover:bg-white/10" />
+            <RouterLink to="/dashboard" class="rounded-lg px-3 py-2 text-sm text-white/90 transition-colors hover:bg-white/10 hover:text-white">{{ t('home.backToDashboard') }}</RouterLink>
+            <RouterLink to="/logout" class="rounded-lg px-3 py-2 text-sm text-white/90 transition-colors hover:bg-white/10 hover:text-white">{{ t('header.logout') }}</RouterLink>
           </div>
         </nav>
       </header>
