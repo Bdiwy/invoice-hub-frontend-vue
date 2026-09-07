@@ -118,15 +118,19 @@ const router = createRouter({
 
 router.beforeEach(async (to, from, next) =>  {
   const isAuthenticated = getAccessToken()
-
   if (to.meta.layout === 'authenticated' && !isAuthenticated) {
-    if(await tryRefreshToken() != null)
-    {
-      return next(from.fullPath)
+   const refreshedToken = await tryRefreshToken()
+    
+    if (refreshedToken) {
+      return next()
     }
 
-    clearTokens()
-    showFlash("unauthenticated", "danger")
+    if (from.name !== 'register') 
+    {
+      clearTokens()
+      showFlash("Please log in to access this page.", "danger")
+    }
+    
     return next({ name: 'login' })
   }
 
@@ -134,9 +138,9 @@ router.beforeEach(async (to, from, next) =>  {
       return next({ name: 'dashboard' }) 
   
 
-  if (to.name !== 'login' && to.name !== 'logout')
-      lastVisited = from.fullPath
-  
+  if (from.meta.layout === 'authenticated') {
+    lastVisited = from.fullPath
+  }
 
   next()
 })
