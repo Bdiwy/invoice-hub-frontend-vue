@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { Search, Bell, Settings, LogOut, Menu } from 'lucide-vue-next'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
+import { getUserDetails } from '@/lib/auth-token'
 
 defineEmits<{ sidebarToggle: [] }>()
 
@@ -55,7 +56,7 @@ const showUserMenu = ref(false)
             <div
               class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-primary-foreground text-sm font-bold"
             >
-              AB
+              {{ getUserDetails().username?.charAt(0).toUpperCase() || 'U' }}
             </div>
             <span class="hidden sm:inline text-sm text-sidebar-foreground">{{ t('header.account') }}</span>
           </button>
