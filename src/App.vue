@@ -6,10 +6,10 @@ import AuthenticatedLayout from '@/layouts/AuthenticatedLayout.vue'
 import FlashMessage from '@/components/FlashMessage.vue'
 import {useFlashState,hideFlash} from '@/services/flashMessagesService'
 import FullScreenLoadingSpinner from '@/components/FullScreenLoadingSpinner.vue'
-import {useSpinner} from '@/services/LoadingSpinnerService'
+import {useFullScreenSpinner} from '@/services/LoadingSpinnerService'
 
 const flash = useFlashState()
-const spinner = useSpinner()
+const spinner = useFullScreenSpinner()
 
 const route = useRoute()
 

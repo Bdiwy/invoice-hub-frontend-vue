@@ -1,6 +1,6 @@
 import { clearTokens, getAccessToken } from '@/lib/auth-token'
 import { getPublicApiBaseUrl } from '@/lib/env'
-import { hideSpinner, showSpinner } from '@/services/LoadingSpinnerService'
+import { hideSpinners, showSpinner } from '@/services/LoadingSpinnerService'
 import {
   showFlash,
   typeFromStatus,
@@ -115,7 +115,7 @@ function handleResponse(
 ): void {
   let message = messageFromBody(body)
  
-  hideSpinner()
+  hideSpinners()
   if (response.status == 403) 
         message= "statusCode.unauthorized"
 
@@ -176,7 +176,7 @@ export async function apiRequest<T>(
   showSpinner()
   
   if (!getPublicApiBaseUrl()) {
-    hideSpinner()
+    hideSpinners()
     throw new ApiError('VITE_API_URL is not set.', 0)
   }
 
@@ -195,7 +195,7 @@ export async function apiRequest<T>(
     
     clearTokens()
     router.push({ name: 'login' })
-    hideSpinner()
+    hideSpinners()
     showFlash("Your session has expired. Please login again.", "danger")
     throw new ApiError('Session expired', 401)
   }

@@ -1,5 +1,5 @@
 import { apiRequest } from '@/lib/api-client'
-import { clearTokens, getRefreshToken, setTokens } from '@/lib/auth-token'
+import { clearTokens, getRefreshToken, setTokens, setUserDetails } from '@/lib/auth-token'
 import { API_ROUTES } from '@/lib/api/routes'
 
 export type AuthResponse = {
@@ -8,7 +8,8 @@ export type AuthResponse = {
   token?: string
   refreshToken?: string
   expiresIn?: number
-  user?: unknown
+  email?: unknown
+  username?: unknown
 }
 
 export type LoginBody = {
@@ -25,7 +26,11 @@ export type RegisterBody = {
 
 function persistAuthResponse(data: AuthResponse): void {
   const access = data.accessToken ?? data.token
-  if (access) setTokens(access, data.refreshToken ?? undefined)
+  if (access) 
+    {
+      setTokens(access, data.refreshToken ?? undefined);
+      setUserDetails({email: data.email, username: data.username})
+    }
 }
 
 export async function loginWithPassword(body: LoginBody): Promise<AuthResponse> {
@@ -42,7 +47,6 @@ export async function registerAccount(body: RegisterBody): Promise<AuthResponse>
     method: 'POST',
     body: JSON.stringify(body),
   })
-  persistAuthResponse(data)
   return data
 }
 

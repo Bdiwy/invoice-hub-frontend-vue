@@ -5,9 +5,9 @@ import SidebarNav from '@/components/SidebarNav.vue'
 import LeftSidebar from '@/components/LeftSidebar.vue'
 import RightSidebar from '@/components/RightSidebar.vue'
 import FooterBar from '@/components/FooterBar.vue'
-import SeactionLoadingSpinner from '@/components/SeactionLoadingSpinner.vue'
-import {useSpinner} from '@/services/LoadingSpinnerService'
-const spinner = useSpinner()
+import SectionLoadingSpinner from '@/components/SectionLoadingSpinner.vue'
+import {useSectionSpinner} from '@/services/LoadingSpinnerService'
+const spinner = useSectionSpinner()
 
 const mainSidebarOpen = ref(false)
 const leftSidebarOpen = ref(true)
@@ -25,7 +25,7 @@ const rightSidebarOpen = ref(true)
         <div class="flex md:hidden">
           <SidebarNav :open="mainSidebarOpen" @close="mainSidebarOpen = false" />
         </div>
-        <SeactionLoadingSpinner v-if="spinner"/>  
+        <SectionLoadingSpinner v-if="spinner"/>  
         <main class="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide">
           <div class="w-full px-4 sm:px-6 py-6">
             <slot />
