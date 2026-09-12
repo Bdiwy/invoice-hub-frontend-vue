@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter, RouterLink } from 'vue-router'
-import { User, Mail, Lock, Eye, EyeOff, Building2 } from 'lucide-vue-next'
 import { useAppI18n } from '@/composables/useAppI18n'
 import { ApiError } from '@/lib/api-client'
 import { registerAccount } from '@/lib/api/auth'
@@ -16,8 +15,6 @@ import CardContent from '@/components/ui/CardContent.vue'
 
 const { t } = useAppI18n()
 const router = useRouter()
-const showPassword = ref(false)
-const showConfirmPassword = ref(false)
 const loading = ref(false)
 const submitError = ref<string | null>(null)
 const formData = ref({ Username: '', PhoneNumber: '', Email: '', password: '', confirmPassword: '' })
@@ -26,7 +23,7 @@ const errors = ref<Record<string, string>>({})
 function validateForm() {
   const next: Record<string, string> = {}
   if (!formData.value.Username.trim()) next.Username = t('register.errName')
-  if (!formData.value.PhoneNumber.trim()) next.PhoneNumber = t('register.errCompany')
+  if (!formData.value.PhoneNumber.trim()) next.PhoneNumber = t('register.errPhone')
   if (!formData.value.Email.includes('@')) next.Email = t('register.errEmail')
   if (formData.value.password.length < 8) next.password = t('register.errPass')
   if (formData.value.password !== formData.value.confirmPassword) next.confirmPassword = t('register.errMatch')
@@ -37,7 +34,7 @@ function validateForm() {
 async function handleSubmit() {
   if (!validateForm()) return
   submitError.value = null
-  errors.value = {} // تصفير الأخطاء المحلية قبل الإرسال
+  errors.value = {}
   loading.value = true
 
   try {
@@ -54,8 +51,7 @@ async function handleSubmit() {
     router.push('/dashboard')
   } catch (err) {
     if (err instanceof ApiError) {
-      let backendErrors: any = null;
-      backendErrors = JSON.parse(err.body).errors;
+      const backendErrors = err.errors
       if (err.status === 400 && backendErrors) {
         const nextErrors: Record<string, string> = {}
 
@@ -65,13 +61,13 @@ async function handleSubmit() {
             const lowerKey = key.toLowerCase()
 
             if (lowerKey === 'username' || lowerKey === 'fullname') {
-              nextErrors['Username'] = errorMessage
+              nextErrors.Username = errorMessage
             } else if (lowerKey === 'phonenumber' || lowerKey === 'company' || lowerKey === 'companyname') {
-              nextErrors['PhoneNumber'] = errorMessage
+              nextErrors.PhoneNumber = errorMessage
             } else if (lowerKey === 'email' || lowerKey === 'emailaddress') {
-              nextErrors['Email'] = errorMessage
+              nextErrors.Email = errorMessage
             } else if (lowerKey === 'password') {
-              nextErrors['password'] = errorMessage
+              nextErrors.password = errorMessage
             } else {
               nextErrors[key] = errorMessage
             }
@@ -118,14 +114,12 @@ async function handleSubmit() {
           </div>
           <div class="space-y-2">
             <label class="text-sm font-medium">{{ t('register.password') }}</label>
-            <Input v-model="formData.password" :type="showPassword ? 'text' : 'password'"
-              class="border-border bg-input" />
+            <Input v-model="formData.password" type="password" class="border-border bg-input" />
             <p v-if="errors.password" class="text-xs text-destructive">{{ errors.password }}</p>
           </div>
           <div class="space-y-2">
             <label class="text-sm font-medium">{{ t('register.confirmPassword') }}</label>
-            <Input v-model="formData.confirmPassword" :type="showConfirmPassword ? 'text' : 'password'"
-              class="border-border bg-input" />
+            <Input v-model="formData.confirmPassword" type="password" class="border-border bg-input" />
             <p v-if="errors.confirmPassword" class="text-xs text-destructive">{{ errors.confirmPassword }}</p>
           </div>
           <Button type="submit" :disabled="loading" class="w-full bg-primary">{{ loading ? t('register.creating') :

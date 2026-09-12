@@ -38,4 +38,4 @@ Without `VITE_API_URL`, login/register use a 1s demo delay and redirect to the d
 - `src/views/` — pages (same URLs as Next.js)
 - `src/components/` — shell (header, sidebars, footer) + UI primitives
 - `src/assets/styles/globals.css` — shared Tailwind theme
-- `messages/` — en.json / ar.json
+- `src/messages/` — en.json / ar.json (i18n)
