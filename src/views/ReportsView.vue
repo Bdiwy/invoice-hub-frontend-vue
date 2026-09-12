@@ -2,6 +2,11 @@
 import { useAppI18n } from '@/composables/useAppI18n'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 const { t } = useAppI18n()
+import { onMounted } from 'vue'
+import { fetchClients } from '@/lib/api/auth'
+onMounted(() => {
+  fetchClients()
+})
 </script>
 <template>
   <div class="space-y-6">

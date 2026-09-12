@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { Search, ArrowUpRight, ArrowDownLeft } from 'lucide-vue-next'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import Input from '@/components/ui/Input.vue'
@@ -9,6 +9,7 @@ import CardTitle from '@/components/ui/CardTitle.vue'
 import CardDescription from '@/components/ui/CardDescription.vue'
 import CardContent from '@/components/ui/CardContent.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
+import { fetchClients } from '@/lib/api/auth'
 
 const { t, ti } = useAppI18n()
 const searchTerm = ref('')
@@ -31,6 +32,9 @@ function getStatusColor(status: string) {
 function paymentStatusLabel(status: string) {
   return t(`invoiceStatus.${status.toLowerCase() as 'completed' | 'pending' | 'failed'}`)
 }
+onMounted(() => {
+  fetchClients()
+})
 </script>
 
 <template>

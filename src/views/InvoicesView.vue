@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Search, Download, Plus, Eye, Edit, Trash2 } from 'lucide-vue-next'
 import Breadcrumb from '@/components/Breadcrumb.vue'
@@ -11,12 +11,15 @@ import CardTitle from '@/components/ui/CardTitle.vue'
 import CardDescription from '@/components/ui/CardDescription.vue'
 import CardContent from '@/components/ui/CardContent.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
+import { fetchClients } from '@/lib/api/auth'
 
 const { t, ti } = useAppI18n()
 const FILTER_STATUSES = ['All', 'Draft', 'Pending', 'Paid', 'Overdue'] as const
 const searchTerm = ref('')
 const filterStatus = ref<(typeof FILTER_STATUSES)[number]>('All')
-
+onMounted(() => {
+  fetchClients()
+})
 const invoices = [
   { id: 'INV-2024-001', client: 'Acme Corporation', amount: '$4,250.00', status: 'Paid', date: 'Mar 28, 2024', dueDate: 'Apr 28, 2024' },
   { id: 'INV-2024-002', client: 'TechStart Inc', amount: '$2,800.00', status: 'Pending', date: 'Mar 27, 2024', dueDate: 'Apr 27, 2024' },

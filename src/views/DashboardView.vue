@@ -9,6 +9,8 @@ import CardTitle from '@/components/ui/CardTitle.vue'
 import CardDescription from '@/components/ui/CardDescription.vue'
 import CardContent from '@/components/ui/CardContent.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
+import { onMounted } from 'vue'
+import { fetchClients } from '@/lib/api/auth'
 
 const { t } = useAppI18n()
 
@@ -42,6 +44,10 @@ function getStatusColor(status: string) {
 function invoiceStatusLabel(status: string) {
   return t(`invoiceStatus.${status.toLowerCase() as 'paid' | 'pending' | 'draft'}`)
 }
+
+onMounted(() => {
+  fetchClients()
+})
 </script>
 
 <template>
