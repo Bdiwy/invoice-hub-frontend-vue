@@ -1,6 +1,6 @@
 import { clearTokens, getAccessToken } from '@/lib/auth-token'
 import { getPublicApiBaseUrl } from '@/lib/env'
-import { hideSpinner, showSpinner } from '@/services/LoadingSpinneService'
+import { hideSpinner, showSpinner } from '@/services/LoadingSpinnerService'
 import {
   showFlash,
   typeFromStatus,

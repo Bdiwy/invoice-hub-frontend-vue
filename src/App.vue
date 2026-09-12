@@ -5,8 +5,8 @@ import AuthLayout from '@/layouts/AuthLayout.vue'
 import AuthenticatedLayout from '@/layouts/AuthenticatedLayout.vue'
 import FlashMessage from '@/components/FlashMessage.vue'
 import {useFlashState,hideFlash} from '@/services/flashMessagesService'
-import LoadingSpinner from '@/components/LoadingSpinner.vue'
-import {useSpinner} from '@/services/LoadingSpinneService'
+import FullScreenLoadingSpinner from '@/components/FullScreenLoadingSpinner.vue'
+import {useSpinner} from '@/services/LoadingSpinnerService'
 
 const flash = useFlashState()
 const spinner = useSpinner()
@@ -31,7 +31,7 @@ const layout = computed(() => {
         :duration="flash.duration"
         @close="hideFlash"
     />
-    <LoadingSpinner  v-show="spinner"/>
+    <FullScreenLoadingSpinner  v-show="spinner"/>
 </div>
 
   <component :is="layout" v-if="layout">
