@@ -77,10 +77,3 @@ export async function tryRefreshToken(): Promise<AuthResponse | null> {
     return null
   }
 }
-
-
-export  async function fetchClients() {
-  await apiRequest<AuthResponse>("/api/clients", {
-    method: 'GET'
-  })
-}

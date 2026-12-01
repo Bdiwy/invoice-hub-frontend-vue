@@ -14,10 +14,8 @@ const pagesOpen = ref(true)
 
 const modules = [
   { labelKey: 'common.dashboard', href: '/dashboard' },
-  { labelKey: 'common.invoices', href: '/invoices' },
-  { labelKey: 'common.clients', href: '/clients' },
-  { labelKey: 'common.payments', href: '/payments' },
-  { labelKey: 'common.reports', href: '/reports' },
+  { labelKey: 'common.roles', href: '/settings/roles' },
+  { labelKey: 'common.teams', href: '/settings/teams' },
   { labelKey: 'common.settings', href: '/settings' },
 ]
 
@@ -27,9 +25,9 @@ const sections = [
     labelKey: 'sidebar.recent' as const,
     icon: Clock,
     items: [
-      { label: 'Invoice #1024', href: '#' },
-      { label: 'Invoice #1023', href: '#' },
-      { label: 'Invoice #1022', href: '#' },
+      { label: 'Support Team', href: '/settings/teams' },
+      { label: 'Manager Role', href: '/settings/roles' },
+      { label: 'Admin Team', href: '/settings/teams' },
     ],
   },
   {
@@ -37,8 +35,8 @@ const sections = [
     labelKey: 'sidebar.favorites' as const,
     icon: Star,
     items: [
-      { label: 'Standard Template', href: '#' },
-      { label: 'Premium Template', href: '#' },
+      { label: 'Role Builder', href: '/settings/roles' },
+      { label: 'Team Builder', href: '/settings/teams' },
     ],
   },
   {

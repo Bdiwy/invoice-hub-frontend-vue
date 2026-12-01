@@ -36,7 +36,7 @@ const features = [
             <span class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 shadow-inner ring-1 ring-white/10 transition-transform duration-500 group-hover:scale-105">
               <svg class="h-6 w-6" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
                 <path d="M 100 20 C 140 60 160 110 160 150 C 160 190 130 220 100 220 C 70 220 40 190 40 150 C 40 110 60 60 100 20 Z" fill="#e0e7ff" />
-                <text x="100" y="85" font-size="50" font-weight="bold" fill="#FF9500" text-anchor="middle">$</text>
+                <text x="100" y="85" font-size="50" font-weight="bold" fill="#FF9500" text-anchor="middle">P</text>
               </svg>
             </span>
             <span class="text-white">{{ t('common.brand') }}</span>
@@ -60,7 +60,7 @@ const features = [
         <div class="mx-auto mb-14 max-w-4xl space-y-8 sm:mb-20">
           <div class="landing-fade-up inline-flex items-center gap-2 rounded-full border border-[#0066cc]/20 bg-white/60 px-4 py-1.5 text-xs font-medium text-[#004b96] shadow-sm backdrop-blur-sm dark:border-blue-400/20 dark:bg-white/5 dark:text-blue-300" style="animation-delay: 80ms">
             <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0066cc] opacity-40" /><span class="relative inline-flex h-2 w-2 rounded-full bg-[#0066cc]" /></span>
-            InvoiceHub
+            {{ t('common.brand') }}
           </div>
           <h1 class="landing-fade-up text-balance text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl" style="animation-delay: 140ms">
             {{ t('home.heroLine1') }}
