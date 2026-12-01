@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'ar'
 
-export const LOCALE_STORAGE_KEY = 'invoice-hub-locale'
+export const LOCALE_STORAGE_KEY = 'portal-panel-locale'
 
 export function getNestedString(obj: unknown, key: string): string | undefined {
   const parts = key.split('.')

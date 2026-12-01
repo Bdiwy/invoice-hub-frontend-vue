@@ -1,6 +1,6 @@
-const ACCESS_KEY = 'invoice-hub-access-token'
-const REFRESH_KEY = 'invoice-hub-refresh-token'
-const User_Details = 'invoice-hub-user-details'
+const ACCESS_KEY = 'portal-panel-access-token'
+const REFRESH_KEY = 'portal-panel-refresh-token'
+const User_Details = 'portal-panel-user-details'
 
 export function getAccessToken(): string | null {
   if (typeof window === 'undefined') return null

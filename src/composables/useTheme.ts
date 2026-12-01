@@ -2,7 +2,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 
 export type Theme = 'light' | 'dark' | 'system'
 
-const STORAGE_KEY = 'invoice-hub-theme'
+const STORAGE_KEY = 'portal-panel-theme'
 const theme = ref<Theme>('system')
 const resolved = ref<'light' | 'dark'>('light')
 let initialized = false

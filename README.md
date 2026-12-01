@@ -1,6 +1,6 @@
-# Invoice Hub — Vue frontend
+# Portal Panel — Vue frontend
 
-Vue 3 + Vite port of `invoice-hub-frontend` (Next.js). Same routes, styling, i18n (en/ar), and mock data.
+Vue 3 + Vite frontend for the [Portal Panel API](https://github.com/Bdiwy/InvoiceHub): a generic, business-agnostic portal (auth, users, roles, teams, settings) with i18n (en/ar) and light/dark themes.
 
 ## Requirements
 
@@ -9,9 +9,9 @@ Vue 3 + Vite port of `invoice-hub-frontend` (Next.js). Same routes, styling, i18
 ## Setup
 
 ```bash
-cd invoice-hub-frontend-vue
+cd invoice-hub-frontend-vue   # repo folder
 npm install
-cp .env.example .env   # optional: VITE_API_URL=https://localhost:7001
+cp .env.example .env   # VITE_API_URL=http://localhost:5039 (backend `dotnet run --project Api`)
 npm run dev
 ```
 
@@ -29,13 +29,15 @@ Open http://localhost:5173
 
 | Variable | Description |
 |----------|-------------|
-| `VITE_API_URL` | Backend API base URL (same as `NEXT_PUBLIC_API_URL` in the React app) |
+| `VITE_API_URL` | Portal Panel API base URL. Backend dev server: `http://localhost:5039`; the API's CORS allows `http://localhost:5173` |
 
 Without `VITE_API_URL`, login/register use a 1s demo delay and redirect to the dashboard.
 
 ## Project layout
 
-- `src/views/` — pages (same URLs as Next.js)
+- `src/views/` — pages
+- `src/router/index.ts` — routes (`meta.layout`: `auth` | `authenticated`)
+- `src/lib/api/` — API calls (`routes.ts` holds endpoint paths)
 - `src/components/` — shell (header, sidebars, footer) + UI primitives
 - `src/assets/styles/globals.css` — shared Tailwind theme
 - `src/messages/` — en.json / ar.json (i18n)

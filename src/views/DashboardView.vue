@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { ArrowUpRight, ArrowDownLeft, TrendingUp, Users } from 'lucide-vue-next'
+import { Users, UsersRound, ShieldCheck, Activity } from 'lucide-vue-next'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
@@ -9,45 +9,36 @@ import CardTitle from '@/components/ui/CardTitle.vue'
 import CardDescription from '@/components/ui/CardDescription.vue'
 import CardContent from '@/components/ui/CardContent.vue'
 import { useAppI18n } from '@/composables/useAppI18n'
-import { onMounted } from 'vue'
-import { fetchClients } from '@/lib/api/auth'
 
 const { t } = useAppI18n()
 
+// Placeholder data until the dashboard endpoints exist in the API.
 const overviewCards = [
-  { titleKey: 'dashboard.cardRevenue' as const, value: '$48,250.00', change: '+12.5%', icon: ArrowUpRight, color: 'text-emerald-600' },
-  { titleKey: 'dashboard.cardOutstanding' as const, value: '$12,450.00', change: '-3.2%', icon: ArrowDownLeft, color: 'text-blue-600' },
-  { titleKey: 'dashboard.cardSent' as const, value: '1,243', change: '+8.1%', icon: TrendingUp, color: 'text-purple-600' },
-  { titleKey: 'dashboard.cardClients' as const, value: '128', change: '+2.4%', icon: Users, color: 'text-orange-600' },
+  { titleKey: 'dashboard.cardUsers' as const, value: '128', change: '+4.2%', icon: Users, color: 'text-blue-600' },
+  { titleKey: 'dashboard.cardTeams' as const, value: '12', change: '+1', icon: UsersRound, color: 'text-emerald-600' },
+  { titleKey: 'dashboard.cardRoles' as const, value: '6', change: '+0', icon: ShieldCheck, color: 'text-purple-600' },
+  { titleKey: 'dashboard.cardSessions' as const, value: '37', change: '-2.1%', icon: Activity, color: 'text-orange-600' },
 ]
 
-const recentInvoices = [
-  { id: 'INV-2024-001', client: 'Acme Corporation', amount: '$4,250.00', status: 'Paid', date: 'Mar 28, 2024' },
-  { id: 'INV-2024-002', client: 'TechStart Inc', amount: '$2,800.00', status: 'Pending', date: 'Mar 27, 2024' },
-  { id: 'INV-2024-003', client: 'Global Solutions', amount: '$5,120.00', status: 'Draft', date: 'Mar 26, 2024' },
-  { id: 'INV-2024-004', client: 'Digital Ventures', amount: '$3,600.00', status: 'Paid', date: 'Mar 25, 2024' },
+type UserStatus = 'active' | 'invited' | 'inactive'
+
+const recentUsers: { name: string; email: string; role: string; status: UserStatus; date: string }[] = [
+  { name: 'Ahmed Ali', email: 'ahmed@example.com', role: 'Admin', status: 'active', date: 'Nov 28, 2026' },
+  { name: 'Sara Hassan', email: 'sara@example.com', role: 'Manager', status: 'active', date: 'Nov 27, 2026' },
+  { name: 'Omar Youssef', email: 'omar@example.com', role: 'User', status: 'invited', date: 'Nov 26, 2026' },
+  { name: 'Mona Adel', email: 'mona@example.com', role: 'User', status: 'inactive', date: 'Nov 25, 2026' },
 ]
 
-function getStatusColor(status: string) {
+function getStatusColor(status: UserStatus) {
   switch (status) {
-    case 'Paid':
+    case 'active':
       return 'bg-emerald-100 text-emerald-800'
-    case 'Pending':
+    case 'invited':
       return 'bg-yellow-100 text-yellow-800'
-    case 'Draft':
-      return 'bg-slate-100 text-slate-800'
     default:
-      return 'bg-gray-100 text-gray-800'
+      return 'bg-slate-100 text-slate-800'
   }
 }
-
-function invoiceStatusLabel(status: string) {
-  return t(`invoiceStatus.${status.toLowerCase() as 'paid' | 'pending' | 'draft'}`)
-}
-
-onMounted(() => {
-  fetchClients()
-})
 </script>
 
 <template>
@@ -63,8 +54,8 @@ onMounted(() => {
         <h1 class="text-3xl font-bold text-foreground">{{ t('dashboard.title') }}</h1>
         <p class="text-muted-foreground mt-1">{{ t('dashboard.subtitle') }}</p>
       </div>
-      <RouterLink to="/invoices/create">
-        <Button class="bg-primary hover:bg-primary/90 w-full sm:w-auto">{{ t('dashboard.createInvoice') }}</Button>
+      <RouterLink to="/settings/teams">
+        <Button class="bg-primary hover:bg-primary/90 w-full sm:w-auto">{{ t('dashboard.manageTeams') }}</Button>
       </RouterLink>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -90,7 +81,7 @@ onMounted(() => {
             <CardTitle>{{ t('dashboard.recentTitle') }}</CardTitle>
             <CardDescription>{{ t('dashboard.recentDesc') }}</CardDescription>
           </div>
-          <RouterLink to="/invoices">
+          <RouterLink to="/settings/teams">
             <Button variant="outline" class="border-border hover:bg-muted w-full sm:w-auto">{{ t('common.viewAll') }}</Button>
           </RouterLink>
         </div>
@@ -100,24 +91,24 @@ onMounted(() => {
           <table class="w-full min-w-[640px]">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-start py-3 px-4 font-medium text-sm text-muted-foreground">{{ t('common.invoice') }}</th>
-                <th class="text-start py-3 px-4 font-medium text-sm text-muted-foreground">{{ t('common.client') }}</th>
-                <th class="text-start py-3 px-4 font-medium text-sm text-muted-foreground">{{ t('common.amount') }}</th>
+                <th class="text-start py-3 px-4 font-medium text-sm text-muted-foreground">{{ t('common.name') }}</th>
+                <th class="text-start py-3 px-4 font-medium text-sm text-muted-foreground">{{ t('common.email') }}</th>
+                <th class="text-start py-3 px-4 font-medium text-sm text-muted-foreground">{{ t('common.role') }}</th>
                 <th class="text-start py-3 px-4 font-medium text-sm text-muted-foreground">{{ t('common.status') }}</th>
                 <th class="text-start py-3 px-4 font-medium text-sm text-muted-foreground">{{ t('common.date') }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="invoice in recentInvoices" :key="invoice.id" class="border-b border-border hover:bg-muted/50 transition-colors">
-                <td class="py-3 px-4 font-mono text-sm text-foreground">{{ invoice.id }}</td>
-                <td class="py-3 px-4 text-sm text-foreground">{{ invoice.client }}</td>
-                <td class="py-3 px-4 text-sm font-semibold text-foreground">{{ invoice.amount }}</td>
+              <tr v-for="user in recentUsers" :key="user.email" class="border-b border-border hover:bg-muted/50 transition-colors">
+                <td class="py-3 px-4 text-sm font-medium text-foreground">{{ user.name }}</td>
+                <td class="py-3 px-4 text-sm text-foreground">{{ user.email }}</td>
+                <td class="py-3 px-4 text-sm text-foreground">{{ user.role }}</td>
                 <td class="py-3 px-4">
-                  <span :class="`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${getStatusColor(invoice.status)}`">
-                    {{ invoiceStatusLabel(invoice.status) }}
+                  <span :class="`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${getStatusColor(user.status)}`">
+                    {{ t(`userStatus.${user.status}`) }}
                   </span>
                 </td>
-                <td class="py-3 px-4 text-sm text-muted-foreground">{{ invoice.date }}</td>
+                <td class="py-3 px-4 text-sm text-muted-foreground">{{ user.date }}</td>
               </tr>
             </tbody>
           </table>

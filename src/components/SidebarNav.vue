@@ -2,10 +2,8 @@
 import { RouterLink, useRoute } from 'vue-router'
 import {
   LayoutDashboard,
-  FileText,
-  Users,
-  CreditCard,
-  BarChart3,
+  ShieldCheck,
+  UsersRound,
   Settings,
   ChevronRight,
   X,
@@ -19,16 +17,13 @@ const route = useRoute()
 
 const navigationItems = [
   { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'Invoices', href: '/invoices', icon: FileText },
-  { label: 'Clients', href: '/clients', icon: Users },
-  { label: 'Payments', href: '/payments', icon: CreditCard },
-  { label: 'Reports', href: '/reports', icon: BarChart3 },
+  { label: 'Roles', href: '/settings/roles', icon: ShieldCheck },
+  { label: 'Teams', href: '/settings/teams', icon: UsersRound },
   { label: 'Settings', href: '/settings', icon: Settings },
 ]
 
 function isActive(href: string) {
   if (href === '/dashboard') return route.path.startsWith('/dashboard')
-  if (href === '/invoices') return route.path.startsWith('/invoices')
   return route.path === href
 }
 </script>
@@ -52,7 +47,7 @@ function isActive(href: string) {
       <X class="w-5 h-5" />
     </button>
     <div class="px-4 py-4 border-b border-sidebar-border">
-      <h2 class="text-lg font-bold">InvoiceHub</h2>
+      <h2 class="text-lg font-bold">Portal Panel</h2>
       <p class="text-xs text-primary-foreground/70 mt-1">Dashboard</p>
     </div>
     <nav class="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
@@ -77,7 +72,7 @@ function isActive(href: string) {
         <div class="w-8 h-8 rounded bg-accent flex items-center justify-center text-primary text-xs font-bold">A</div>
         <div class="flex-1">
           <p class="text-xs font-medium">Admin User</p>
-          <p class="text-xs text-primary-foreground/70">admin@invoicehub.com</p>
+          <p class="text-xs text-primary-foreground/70">admin@portalpanel.com</p>
         </div>
       </div>
     </div>

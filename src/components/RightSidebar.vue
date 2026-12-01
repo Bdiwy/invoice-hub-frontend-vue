@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronRight, FileText, AlertCircle, CheckCircle2, Clock } from 'lucide-vue-next'
+import { ChevronRight, UserPlus, ShieldCheck, UsersRound, LogIn } from 'lucide-vue-next'
 import { cn } from '@/lib/utils'
 import { useAppI18n } from '@/composables/useAppI18n'
 
@@ -8,10 +8,10 @@ defineEmits<{ toggle: [] }>()
 const { t } = useAppI18n()
 
 const recentActivities = [
-  { id: 1, messageKey: 'activity.sent' as const, timeKey: 'activity.hoursAgo2' as const, icon: FileText, color: 'text-blue-500' },
-  { id: 2, messageKey: 'activity.paid' as const, timeKey: 'activity.hoursAgo4' as const, icon: CheckCircle2, color: 'text-green-500' },
-  { id: 3, messageKey: 'activity.overdue' as const, timeKey: 'activity.dayAgo1' as const, icon: AlertCircle, color: 'text-red-500' },
-  { id: 4, messageKey: 'activity.pending' as const, timeKey: 'activity.daysAgo2' as const, icon: Clock, color: 'text-yellow-500' },
+  { id: 1, messageKey: 'activity.userRegistered' as const, timeKey: 'activity.hoursAgo2' as const, icon: UserPlus, color: 'text-blue-500' },
+  { id: 2, messageKey: 'activity.roleUpdated' as const, timeKey: 'activity.hoursAgo4' as const, icon: ShieldCheck, color: 'text-purple-500' },
+  { id: 3, messageKey: 'activity.teamCreated' as const, timeKey: 'activity.dayAgo1' as const, icon: UsersRound, color: 'text-green-500' },
+  { id: 4, messageKey: 'activity.newLogin' as const, timeKey: 'activity.daysAgo2' as const, icon: LogIn, color: 'text-yellow-500' },
 ]
 </script>
 
@@ -73,11 +73,11 @@ const recentActivities = [
     <div v-if="open" class="px-3 py-3 border-t border-sidebar-border bg-sidebar-primary/10">
       <div class="grid grid-cols-2 gap-2 text-xs">
         <div>
-          <p class="text-sidebar-foreground/70">{{ t('activity.totalDue') }}</p>
-          <p class="font-semibold text-sidebar-foreground">$5,240</p>
+          <p class="text-sidebar-foreground/70">{{ t('activity.activeUsers') }}</p>
+          <p class="font-semibold text-sidebar-foreground">24</p>
         </div>
         <div>
-          <p class="text-sidebar-foreground/70">{{ t('activity.pendingLabel') }}</p>
+          <p class="text-sidebar-foreground/70">{{ t('activity.pendingInvites') }}</p>
           <p class="font-semibold text-sidebar-foreground">3</p>
         </div>
       </div>
